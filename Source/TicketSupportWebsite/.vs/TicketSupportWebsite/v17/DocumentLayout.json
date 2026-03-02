@@ -1,0 +1,480 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\controllers\\ticketscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\controllers\\ticketscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\views\\tickets\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\views\\tickets\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\controllers\\accountscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\controllers\\accountscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\agent\\controllers\\ticketscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\agent\\controllers\\ticketscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\views\\tickets\\_ticketeditpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\views\\tickets\\_ticketeditpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\views\\tickets\\_ticketdetailpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\views\\tickets\\_ticketdetailpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\controllers\\ticketscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\controllers\\ticketscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\views\\tickets\\thankyou.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\views\\tickets\\thankyou.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\models\\entities\\ticket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\models\\entities\\ticket.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\views\\servicetypes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\views\\servicetypes\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\controllers\\servicetypescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\controllers\\servicetypescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\views\\servicetypes\\_servicetypeform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\views\\servicetypes\\_servicetypeform.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\views\\services\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\views\\services\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\views\\accounts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\views\\accounts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\controllers\\servicescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\controllers\\servicescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\admin\\controllers\\prioritiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\admin\\controllers\\prioritiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\models\\entities\\comment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\models\\entities\\comment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\models\\entities\\attachment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\models\\entities\\attachment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\ticketsupportwebsite.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\ticketsupportwebsite.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\areas\\identity\\pages\\account\\logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\areas\\identity\\pages\\account\\logout.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\models\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\models\\viewmodels\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|c:\\study\\majorproject\\source\\ticketsupportwebsite\\ticketsupportwebsite\\migrations\\20251129160434_agent_cmt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{56F7CFA5-2458-495A-A42D-30D612CEBA6C}|TicketSupportWebsite\\TicketSupportWebsite.csproj|solutionrelative:ticketsupportwebsite\\migrations\\20251129160434_agent_cmt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TicketsController.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Agent\\Controllers\\TicketsController.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Agent\\Controllers\\TicketsController.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Agent\\Controllers\\TicketsController.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Agent\\Controllers\\TicketsController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T07:38:41.347Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_TicketEditPartial.cshtml",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\Tickets\\_TicketEditPartial.cshtml",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Views\\Tickets\\_TicketEditPartial.cshtml",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\Tickets\\_TicketEditPartial.cshtml",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Views\\Tickets\\_TicketEditPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T07:38:14.663Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ThankYou.cshtml",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Views\\Tickets\\ThankYou.cshtml",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Views\\Tickets\\ThankYou.cshtml",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Views\\Tickets\\ThankYou.cshtml",
+              "RelativeToolTip": "TicketSupportWebsite\\Views\\Tickets\\ThankYou.cshtml",
+              "ViewState": "AgIAAJgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T07:36:14.28Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Views\\Tickets\\Create.cshtml",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Views\\Tickets\\Create.cshtml",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Views\\Tickets\\Create.cshtml",
+              "RelativeToolTip": "TicketSupportWebsite\\Views\\Tickets\\Create.cshtml",
+              "ViewState": "AgIAAH0BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-30T07:36:03.419Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TicketsController.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Controllers\\TicketsController.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Controllers\\TicketsController.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Controllers\\TicketsController.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Controllers\\TicketsController.cs",
+              "ViewState": "AgIAAOEAAAAAAAAAAAAnwKYAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-30T07:02:09.09Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AccountsController.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\AccountsController.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\AccountsController.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\AccountsController.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\AccountsController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwCQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T16:41:09.685Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAIwD0AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T11:06:59.363Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADcAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-04T07:59:04.969Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "TicketsController.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\TicketsController.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\TicketsController.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\TicketsController.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\TicketsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-17T09:06:52.237Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_TicketDetailPartial.cshtml",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\Tickets\\_TicketDetailPartial.cshtml",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Views\\Tickets\\_TicketDetailPartial.cshtml",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\Tickets\\_TicketDetailPartial.cshtml",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Views\\Tickets\\_TicketDetailPartial.cshtml",
+              "ViewState": "AgIAABcAAAAAAAAAAAAAAB4AAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-30T10:35:39.837Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\ServiceTypes\\Index.cshtml",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Views\\ServiceTypes\\Index.cshtml",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\ServiceTypes\\Index.cshtml",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Views\\ServiceTypes\\Index.cshtml",
+              "ViewState": "AgIAAGoAAAAAAAAAAADwv4IAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-04T16:40:33.942Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "TicketSupportWebsite\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAAJIAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-29T16:00:32.244Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\Accounts\\Index.cshtml",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Views\\Accounts\\Index.cshtml",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\Accounts\\Index.cshtml",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Views\\Accounts\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-04T09:00:41.293Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\appsettings.json",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\appsettings.json",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\appsettings.json",
+              "RelativeToolTip": "TicketSupportWebsite\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-26T12:33:11.162Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\Services\\Index.cshtml",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Views\\Services\\Index.cshtml",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\Services\\Index.cshtml",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Views\\Services\\Index.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAACoAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-13T08:27:48.666Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Ticket.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Models\\Entities\\Ticket.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Models\\Entities\\Ticket.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Models\\Entities\\Ticket.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Models\\Entities\\Ticket.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAA0wDoAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-25T07:47:50.368Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "_ServiceTypeForm.cshtml",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\ServiceTypes\\_ServiceTypeForm.cshtml",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Views\\ServiceTypes\\_ServiceTypeForm.cshtml",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Views\\ServiceTypes\\_ServiceTypeForm.cshtml",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Views\\ServiceTypes\\_ServiceTypeForm.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-13T08:46:23.765Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ServiceTypesController.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\ServiceTypesController.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\ServiceTypesController.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\ServiceTypesController.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\ServiceTypesController.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAgwA8AAABxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T16:27:33Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ServicesController.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\ServicesController.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\ServicesController.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\ServicesController.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\ServicesController.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAwwFMAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T16:43:05.339Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Comment.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Models\\Entities\\Comment.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Models\\Entities\\Comment.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Models\\Entities\\Comment.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Models\\Entities\\Comment.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAuwA8AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-25T12:09:18.805Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "PrioritiesController.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\PrioritiesController.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\PrioritiesController.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Admin\\Controllers\\PrioritiesController.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Admin\\Controllers\\PrioritiesController.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAuwBQAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T16:25:12.456Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Program.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Program.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Program.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Program.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAowC8AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-30T09:20:38.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "20251129160434_agent_cmt.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Migrations\\20251129160434_agent_cmt.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Migrations\\20251129160434_agent_cmt.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Migrations\\20251129160434_agent_cmt.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Migrations\\20251129160434_agent_cmt.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-29T16:04:34.549Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Attachment.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Models\\Entities\\Attachment.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Models\\Entities\\Attachment.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Models\\Entities\\Attachment.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Models\\Entities\\Attachment.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-29T10:14:03.213Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "TicketSupportWebsite.csproj",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\TicketSupportWebsite.csproj",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\TicketSupportWebsite.csproj",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\TicketSupportWebsite.csproj",
+              "RelativeToolTip": "TicketSupportWebsite\\TicketSupportWebsite.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-25T11:47:31.155Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Models\\ViewModels\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Models\\ViewModels\\LoginViewModel.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Models\\ViewModels\\LoginViewModel.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Models\\ViewModels\\LoginViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-25T09:52:29.433Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Logout.cshtml.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Areas\\Identity\\Pages\\Account\\Logout.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-25T10:30:44.99Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "TicketSupportWebsite\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Study\\MajorProject\\Source\\TicketSupportWebsite\\TicketSupportWebsite\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "TicketSupportWebsite\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-22T09:07:35.617Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

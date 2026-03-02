@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Ticket Created Successfully - ViS Travel Support</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .email-header {
+            background: linear-gradient(135deg, #00C875 0%, #00a862 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+            .email-header h1 {
+                margin: 0;
+                font-size: 28px;
+                font-weight: 700;
+            }
+
+            .email-header p {
+                margin: 10px 0 0 0;
+                opacity: 0.9;
+                font-size: 16px;
+            }
+
+        .email-content {
+            padding: 40px 30px;
+            color: #333;
+        }
+
+        .ticket-info {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            text-align: center;
+            border-left: 6px solid #00C875;
+        }
+
+        .ticket-code {
+            font-size: 42px;
+            font-weight: 900;
+            color: #00C875;
+            letter-spacing: 4px;
+            margin: 10px 0;
+            text-shadow: 0 2px 5px rgba(0,200,117,0.2);
+        }
+
+            .ticket-code small {
+                color: #666;
+                font-size: 15px;
+                display: block;
+                margin-top: 8px;
+            }
+
+        .btn-track {
+            display: inline-block;
+            background: linear-gradient(135deg, #00C875 0%, #00a862 100%);
+            color: white !important;
+            padding: 18px 40px;
+            text-decoration: none !important;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 18px;
+            margin: 30px auto;
+            box-shadow: 0 6px 20px rgba(0,200,117,0.4);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+            .btn-track:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 28px rgba(0,200,117,0.5);
+                color: white !important;
+            }
+
+        .email-footer {
+            background: #f8f9fa;
+            padding: 30px 25px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .tips-box {
+            background: #f0f8f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- HEADER -->
+        <div class="email-header">
+            <h1>ViS Travel Support</h1>
+            <p>Your support request has been received successfully!</p>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="email-content">
+            <h2 style="color: #333; margin-bottom: 20px;">Hello {{CustomerName}},</h2>
+            <p>Thank you for contacting <strong>ViS Travel Support</strong>. We have received your request and are processing it right now!</p>
+
+            <!-- TICKET INFO -->
+            <div class="ticket-info">
+                <div class="ticket-code">
+                    {{TicketCode}}
+                    <small>Ticket Tracking Code</small>
+                </div>
+                <p style="margin: 20px 0 0 0; color: #555; font-size: 16px;">
+                    <strong>Subject:</strong> {{Subject}}<br><br>
+                    <strong>Status:</strong> <span class="status-badge">New</span><br><br>
+                    <strong>Created At:</strong> {{CreatedDate}}
+                </p>
+            </div>
+
+            <p style="font-size: 16px;">
+                We are committed to responding within <strong>1–24 hours</strong>, depending on priority level.<br>
+                You will receive updates via this email.
+            </p>
+
+            <!-- TRACK BUTTON -->
+            <div style="text-align: center; margin: 40px 0;">
+                <a href="{{TrackUrl}}" class="btn-track" style="color:white !important;">
+                    VIEW TICKET STATUS
+                </a>
+            </div>
+
+            <div class="tips-box">
+                <h4 style="margin-top: 0; color: #00C875;">Tips for Faster Support:</h4>
+                <p>→ <strong>Reply directly to this email</strong> to provide additional information</p>
+                <p>→ Call our <strong style="color:#00C875;">Hotline 0909 9797</strong> for urgent support (24/7)</p>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="email-footer">
+            <p><strong>ViS Travel Support Team</strong></p>
+            <p>Hotline: <a href="tel:09099797" style="color: #00C875; font-weight: bold;">0909 9797</a> (24/7)</p>
+            <p>Email: <a href="mailto:support@vis.com" style="color: #00C875;">support@visvietnam.com</a></p>
+            <p style="margin-top: 20px; font-size: 12px; color: #999;">
+                © 2025 ViS Travel Support<br>
+                62 Street No.1, An Khanh Ward, Ho Chi Minh City, Vietnam
+            </p>
+        </div>
+    </div>
+</body>
+</html>

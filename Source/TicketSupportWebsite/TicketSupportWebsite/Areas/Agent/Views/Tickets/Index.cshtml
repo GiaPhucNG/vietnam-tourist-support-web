@@ -1,0 +1,308 @@
+﻿@using TicketSupportWebsite.Models.Entities
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Identity
+@model IEnumerable<TicketSupportWebsite.Models.Entities.Ticket>
+
+@{
+    ViewData["Title"] = "Ticket Management";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        Success @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div style="margin-top: 90px;"></div>
+<div class="container-fluid py-4">
+    <h2 class="mb-4">Ticket Management</h2>
+
+    <!-- Tabs -->
+    <div class="mb-4">
+        <div class="btn-group btn-group-lg" role="group">
+            <a href="/Agent/Tickets?view=available"
+               class="btn @(ViewBag.View != "my" ? "btn-success text-white" : "btn-outline-success")">
+                Available Tickets
+            </a>
+            <a href="/Agent/Tickets?view=my"
+               class="btn @(ViewBag.View == "my" ? "btn-primary text-white" : "btn-outline-primary")">
+                My Tickets
+                @if (ViewBag.View == "my" && Model != null)
+                {
+                    <span class="badge bg-light text-dark ms-2">@Model.Count()</span>
+                }
+            </a>
+        </div>
+    </div>
+
+    <!-- Form lọc -->
+    <form asp-action="Index" method="get" class="row g-3 mb-4 align-items-end">
+        <input type="hidden" name="view" value="@ViewBag.View" />
+        <div class="col-lg-5"><input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search..." /></div>
+        <div class="col-lg-3">
+            <select name="filter" class="form-select" onchange="this.form.submit()">
+                <option value="all">All Statuses</option>
+                @foreach (var s in ViewBag.AllStatuses)
+                {
+                    <option value="@s.StatusID" selected="@(ViewBag.Filter == s.StatusID.ToString())">@s.StatusName</option>
+                }
+            </select>
+        </div>
+        <div class="col-lg-4">
+            <select name="priority" class="form-select" onchange="this.form.submit()">
+                <option value="all">All Priorities</option>
+                @foreach (var p in ViewBag.AllPriorities)
+                {
+                    <option value="@p.PriorityID" selected="@(ViewBag.Priority == p.PriorityID.ToString())">@p.PriorityName</option>
+                }
+            </select>
+        </div>
+    </form>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            @if (!Model.Any())
+            {
+                <div class="text-center py-5">
+                    <i class="fas fa-inbox fa-5x text-muted mb-4"></i>
+                    <h4 class="text-muted">No tickets found</h4>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Code</th>
+                                <th>Customer</th>
+                                <th>Subject</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Agent</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var t in Model)
+                            {
+                                var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+                                <tr data-ticket-id="@t.TicketID">
+                                    <td>
+                                        <a href="#" class="fw-bold text-primary" data-bs-toggle="modal" data-bs-target="#ticketModal-@t.TicketID">
+                                            #@t.TicketCode
+                                        </a>
+                                    </td>
+                                    <td><strong>@t.CustomerName</strong><br><small>@t.CustomerEmail</small></td>
+                                    <td>@t.Subject</td>
+                                    <td>
+                                        <span class="badge @(t.Priority?.PriorityName == "Critical" ? "bg-danger" :
+                                                           t.Priority?.PriorityName == "High" ? "bg-warning text-dark" :
+                                                           t.Priority?.PriorityName == "Urgent" ? "bg-orange text-white" : "bg-info text-dark")">
+                                            @(t.Priority?.PriorityName ?? "Normal")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge status-badge @(t.Status?.StatusName == "New" ? "bg-info text-dark" :
+                                                                         t.Status?.StatusName == "Processing" ? "bg-primary" :
+                                                                         t.Status?.StatusName == "Resolved" ? "bg-success" :
+                                                                         t.Status?.StatusName == "Closed" ? "bg-secondary" : "bg-light")">
+                                            @(t.Status?.StatusName)
+                                        </span>
+                                    </td>
+                                    <td>@(t.Agent?.FullName ?? "Unassigned")</td>
+
+                                    <!-- CỘT ACTION – ĐÚNG THEO TAB -->
+                                    <td class="text-center">
+                                        @{
+                                            bool isMyTicketTab = ViewBag.View == "my";
+                                            bool isAvailableTab = ViewBag.View != "my";
+                                            bool isUnassigned = t.AgentId == null && t.StatusID == 1;
+                                            bool isMyTicket = t.AgentId == currentUserId;
+                                        }
+
+                                        @if (isAvailableTab && isUnassigned)
+                                        {
+                                            <button type="button" class="btn btn-sm btn-success" onclick="takeTicket(@t.TicketID)">
+                                                Take
+                                            </button>
+                                        }
+                                        else if (isAvailableTab && isMyTicket)
+                                        {
+                                            <span class="badge bg-success">Taken by you</span>
+                                        }
+                                        else if (isAvailableTab && t.AgentId != null && t.AgentId != currentUserId)
+                                        {
+                                            <span class="text-muted small">Taken by other</span>
+                                        }
+                                        else if (isMyTicketTab && isMyTicket)
+                                        {
+                                            <button type="button" class="btn btn-sm btn-link text-dark p-1"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#ticketModal-@t.TicketID"
+                                                    title="View Details">
+                                                <i class="fas fa-eye me-1"></i> View
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
+
+                                <!-- Modal chi tiết + update -->
+                                @Html.Partial("TicketDetailModal", t)
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<style>
+    .bg-orange { background-color: #fd7e14 !important; color: white !important; }
+</style>
+
+@section Scripts {
+    <script>
+                function takeTicket(ticketId) {
+            if (!ticketId || !confirm("Take this ticket?")) return;
+
+            const btn = event.target.closest('button');
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+
+            fetch("/Agent/Tickets/Take", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "RequestVerificationToken": token
+                },
+                body: "id=" + ticketId
+            })
+            .then(r => {
+                if (!r.ok) throw new Error("Server error");
+                return r.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    const row = document.querySelector(`tr[data-ticket-id="${ticketId}"]`);
+                    row.querySelector(".status-badge").textContent = "Processing";
+                    row.querySelector(".status-badge").className = "badge status-badge bg-primary";
+                    row.querySelector("td:nth-last-child(2)").textContent = data.agentName;
+                    row.querySelector("td:last-child").innerHTML = '<span class="badge bg-success">Taken by you</span>';
+                    showToast("Success", data.message, "success");
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showToast("Error", "Cannot take ticket!", "danger");
+                btn.disabled = false;
+                btn.innerHTML = original;
+            });
+        }
+        // ĐẢM BẢO CHỈ CHẠY 1 LẦN DUY NHẤT
+        if (window.ticketUpdateScriptLoaded) {
+            console.log("Script đã load rồi, bỏ qua để tránh lỗi");
+        } else {
+            window.ticketUpdateScriptLoaded = true;
+
+            console.log("AJAX Update Status – FINAL FIX NO RELOAD 100%");
+
+            document.addEventListener('click', function (e) {
+                // Bắt đúng nút Save Changes trong modal
+                const saveBtn = e.target.closest('button[type="submit"]');
+                if (!saveBtn || !saveBtn.form?.id?.startsWith('updateForm-')) return;
+
+                e.preventDefault(); // ← CHẶN RELOAD TẠI ĐÂY
+                const form = saveBtn.form;
+
+                console.log("Save button clicked → AJAX mode");
+
+                const formData = new FormData(form);
+                const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                formData.set('__RequestVerificationToken', token);
+
+                // Disable nút để tránh bấm liên tục
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Saving...';
+
+                fetch("/Agent/Tickets/UpdateStatus", {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(r => {
+                    if (!r.ok) throw new Error("HTTP " + r.status);
+                    return r.json();
+                })
+        .then(data => {
+            if (data.success) {
+                const ticketId = formData.get('ticketId');
+
+                // CẬP NHẬT BADGE TRONG BẢNG
+                const badge = document.querySelector(`tr[data-ticket-id="${ticketId}"] .status-badge`);
+                if (badge) {
+                    badge.textContent = data.statusName;
+                    badge.className = "badge status-badge";
+                    badge.classList.add(...data.statusClass.trim().split(' '));
+                }
+
+                // THÊM COMMENT MỚI VÀO MODAL
+                if (data.newComment) {
+                    const container = document.getElementById('comments-container-' + ticketId);
+                    if (container) container.innerHTML += data.newComment;
+                }
+
+                // ĐÓNG MODAL HOÀN TOÀN (XÓA BACKDROP LUÔN)
+                const modalEl = document.getElementById('ticketModal-' + ticketId);
+                const modal = bootstrap.Modal.getInstance(modalEl);
+                if (modal) modal.hide();
+
+                // XÓA BACKDROP BỊ DÍNH (CHỐNG MỜ 100%)
+                document.body.classList.remove('modal-open');
+                document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+
+                // TOAST XANH
+                showToast("Success", "Ticket updated successfully!", "success");
+
+                // REDIRECT VỀ INDEX SAU 1.5 GIÂY ĐỂ XEM TOAST
+                setTimeout(() => {
+                    window.location.href = data.redirectUrl;
+                }, 1500);
+            } else {
+                showToast("Error", data.message || "Update failed", "danger");
+            }
+        })
+                .finally(() => {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = "Save Changes";
+                });
+            });
+
+            // Toast đẹp
+            function showToast(title, message, type = "success") {
+                document.querySelectorAll('.toast.position-fixed').forEach(t => t.remove());
+                const bg = type === "danger" ? "bg-danger" : "bg-success";
+                const html = `
+                    <div class="toast align-items-center text-white ${bg} border-0 position-fixed"
+                         style="top: 20px; right: 20px; z-index: 99999;" role="alert">
+                        <div class="d-flex">
+                            <div class="toast-body"><strong>${title}:</strong> ${message}</div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                        </div>
+                    </div>`;
+                document.body.insertAdjacentHTML('beforeend', html);
+                new bootstrap.Toast(document.body.lastElementChild, { delay: 4000 }).show();
+            }
+        }
+    </script>
+}

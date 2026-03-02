@@ -1,0 +1,176 @@
+﻿@{
+    ViewData["Title"] = "Ticket Created Successfully";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .create-page-wrapper {
+        min-height: 100vh;
+        background: linear-gradient(to bottom, rgba(135, 206, 250, 0.3) 0%, rgba(0, 200, 117, 0.15) 100%), url('@Url.Content("~/uploads/images/bridge.jpg")') center/cover no-repeat fixed;
+        display: flex;
+        flex-direction: column;
+        padding-top: 80px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .create-page-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient( to bottom, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.75) 12%, rgba(255, 255, 255, 0.25) 25%, transparent 60%, rgba(0, 0, 0, 0.35) 90%, rgba(0, 0, 0, 0.55) 100% );
+            z-index: 0;
+        }
+
+    .navbar {
+        z-index: 1030 !important;
+    }
+
+    .content-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* CARD TRẮNG CHO DỄ ĐỌC */
+    .thank-card {
+        max-width: 650px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 20px;
+        padding: 40px 35px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+        backdrop-filter: blur(12px);
+        text-align: center;
+    }
+
+    .success-title {
+        font-weight: 800;
+        font-size: 2rem;
+        color: #00C875;
+        margin-bottom: 10px;
+    }
+
+    .ticket-code-box {
+        background: black;
+        padding: 25px 20px;
+        border-radius: 12px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+        margin: 25px 0;
+    }
+
+        .ticket-code-box h1 {
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #00C875;
+            margin: 0;
+            font-size: 2rem;
+        }
+
+    .email-text {
+        font-size: 1.1rem;
+        color: #222;
+    }
+
+    .email-info {
+        color: #0078ff;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+    }
+
+    /* NÚT – KHÔNG GẠCH CHÂN */
+    .btn-track, .btn-back {
+        padding: 14px 35px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all .3s ease;
+        text-decoration: none !important; /* FIX */
+        display: inline-block;
+    }
+
+    /* TRACK – LUÔN XANH */
+    .btn-track {
+        border: 2px solid #00C875;
+        background: white;
+        color: #00C875 !important;
+    }
+
+        .btn-track:hover {
+            background: #00C875;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(0,200,117,0.5);
+        }
+
+    /* BACK */
+    .btn-back {
+        border: 2px solid #00C875;
+        background: white;
+        color: #00C875 !important;
+    }
+
+        .btn-back:hover {
+            background: #00C875;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(0,200,117,0.5);
+        }
+
+    .footer-info {
+        margin-top: 25px;
+        color: #333;
+        opacity: 0.7;
+        font-size: .9rem;
+    }
+</style>
+
+<div class="create-page-wrapper">
+    <div class="content-wrapper">
+
+        <div class="thank-card">
+
+            <h1 class="success-title">TICKET CREATED!</h1>
+            <p>Your support request is now active</p>
+
+            <div class="ticket-code-box">
+                <h1>@ViewBag.TicketCode</h1>
+                <p class="text-muted mb-0" style="color:#fff !important;">Your support ticket code</p>
+            </div>
+
+            <p class="email-text">A confirmation email has been sent to:</p>
+            <div class="email-info">@ViewBag.CustomerEmail</div>
+
+            <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+                <a asp-controller="Tickets"
+                   asp-action="Track"
+                   asp-route-code="@ViewBag.TicketCode"
+                   class="btn-track">
+                    TRACK TICKET
+                </a>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn-back">
+                    BACK TO HOME
+                </a>
+            </div>
+
+            <div class="footer-info">
+                Hotline: 0909 9797 | Email: support@visvietnam.com
+            </div>
+
+        </div>
+    </div>
+</div>

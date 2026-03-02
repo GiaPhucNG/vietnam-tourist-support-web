@@ -1,0 +1,35 @@
+﻿@model TicketSupportWebsite.Models.Entities.ServiceType
+
+<div class="modal fade" id="serviceTypeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">
+                    @(Model.ServiceTypeID == 0 ? "Add New Service Type" : "Edit Service Type")
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="serviceTypeForm" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="ServiceTypeID" value="@Model.ServiceTypeID" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Service Type Name *</label>
+                        <input name="ServiceTypeName" class="form-control" value="@Model.ServiceTypeName" required />
+                        <span class="text-danger field-validation-valid" data-valmsg-for="ServiceTypeName" data-valmsg-replace="true"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="Description" class="form-control" rows="4">@Model.Description</textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success" onclick="submitServiceTypeForm()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>

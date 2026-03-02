@@ -1,0 +1,75 @@
+﻿@model TicketSupportWebsite.Models.Entities.Ticket
+@using TicketSupportWebsite.Models.Entities
+
+<div class="p-4">
+    <h4 class="text-success fw-bold">#@Model.TicketCode - @Model.Subject</h4>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-8">
+            <p><strong>Customer:</strong> @Model.CustomerName</p>
+            <p><strong>Email:</strong> <a href="mailto:@Model.CustomerEmail">@Model.CustomerEmail</a></p>
+            @if (!string.IsNullOrEmpty(Model.CustomerPhone))
+            {
+                <p><strong>Phone:</strong> @Model.CustomerPhone</p>
+            }
+
+            <p class="mt-3"><strong>Description:</strong></p>
+            <div class="bg-light p-3 rounded border">
+                @(string.IsNullOrEmpty(Model.Description) ? "No description" : Html.Raw(Model.Description.Replace("\n", "<br>")))
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <table class="table table-sm table-borderless">
+                <tr><th>Category</th><td>@(Model.Category?.CategoryName ?? "—")</td></tr>
+                <tr><th>Priority</th><td><span class="badge @(Model.Priority?.PriorityName == "High" ? "bg-danger" : Model.Priority?.PriorityName == "Medium" ? "bg-warning" : "bg-secondary")">@(Model.Priority?.PriorityName ?? "—")</span></td></tr>
+                <tr><th>Status</th><td><span class="badge bg-primary">@Model.Status?.StatusName</span></td></tr>
+                <tr><th>Service</th><td>@(Model.Service?.ServiceName ?? "—")</td></tr>
+                <tr><th>Agent</th><td>@(Model.Agent?.FullName ?? "Unassigned")</td></tr>
+                <tr><th>Created</th><td>@Model.CreatedAt.ToString("")</td></tr>
+                <tr><th>Updated</th><td>@(Model.UpdatedAt?.ToString("") ?? "—")</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="mt-4">
+        <h6>Comments / History</h6>
+        <div class="border rounded p-3" style="max-height: 300px; overflow-y: auto;">
+            @if (Model.Comments.Any())
+            {
+                foreach (var c in Model.Comments.OrderByDescending(x => x.CommentedAt))
+                {
+                    <div class="border-start border-primary border-3 ps-3 py-2 mb-3">
+                        <small class="text-muted">
+                            <small class="text-muted">
+                                <strong>
+                                    @(c.Commenter?.FullName
+                                                                ?? c.Commenter?.UserName
+                                                                ?? (c.CommentedBy == null ? "Customer" : "User"))
+                        </strong>
+                        • @c.CommentedAt.ToString("dd/MM HH:mm")
+                    </small>
+                        </small>
+                        <p class="mb-0">@Html.Raw(c.CommentText.Replace("\n", "<br>"))</p>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted fst-italic">No comments yet.</p>
+            }
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-4 text-end">
+        <button type="button" class="btn btn-warning btn-sm" onclick="openEditModal(@Model.TicketID)">
+            Edit
+        </button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="deleteTicket(@Model.TicketID)">
+            Delete
+        </button>
+    </div>
+</div>

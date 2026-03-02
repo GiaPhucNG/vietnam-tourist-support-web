@@ -1,0 +1,192 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - ViS</title>
+
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --vis: #00C875;
+            --vis-dark: #00A86B;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .login-bg {
+            background: url('/uploads/images/register.jpg') center center / cover no-repeat fixed;
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+            .login-bg::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1;
+            }
+
+        .login-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .glass-card {
+            background: rgba(255,255,255,0.11);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: 28px;
+            border: 1.5px solid rgba(255,255,255,0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            padding: 50px 45px;
+            max-width: 480px;
+        }
+
+        .welcome-title {
+            font-size: 6.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, #a8ffe0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-glass {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            border-radius: 50px;
+            height: 58px;
+            color: white;
+            padding: 0 1.8rem;
+        }
+
+            .input-glass::placeholder {
+                color: rgba(255,255,255,0.75);
+            }
+
+            .input-glass:focus {
+                background: rgba(255,255,255,0.25);
+                box-shadow: 0 0 0 4px rgba(0,200,117,0.4);
+                color: white;
+            }
+
+        .btn-vis {
+            background: linear-gradient(135deg, var(--vis), var(--vis-dark));
+            border: none;
+            border-radius: 50px;
+            height: 58px;
+            font-weight: bold;
+            font-size: 1.15rem;
+            transition: all 0.35s ease;
+            box-shadow: 0 8px 25px rgba(0,200,117,0.3);
+        }
+
+            .btn-vis:hover {
+                background: linear-gradient(135deg, #00e091, #00b36f);
+                box-shadow: 0 16px 45px rgba(0,179,111,0.7);
+                transform: none !important;
+            }
+
+        .learn-more {
+            background: linear-gradient(135deg, var(--vis), var(--vis-dark));
+            border: none;
+            border-radius: 50px;
+            padding: 14px 36px;
+            font-weight: bold;
+            transition: all 0.35s ease;
+        }
+
+            .learn-more:hover {
+                background: linear-gradient(135deg, #00e091, #00b36f);
+                box-shadow: 0 12px 30px rgba(0,179,111,0.6);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="login-bg">
+        <div class="container login-content px-4">
+            <div class="row align-items-center justify-content-center min-vh-100">
+
+                <!-- Bên trái: Welcome! -->
+                <div class="col-lg-6 text-white text-center text-lg-start">
+                    <h1 class="welcome-title">Welcome!</h1>
+                    <p class="lead opacity-90 mb-5">
+                        Join ViS Vietnam Support System
+                        <br>
+                            Create your account in seconds and get started today!
+                        </br>
+                    </p>
+                    <a href="/" class="btn learn-more text-white shadow-lg">Learn More</a>
+                </div>
+
+                <!-- Bên phải: Form Register kính mờ -->
+                <div class="col-lg-5">
+                    <div class="glass-card mx-auto">
+                        <h3 class="text-white text-center mb-5 fw-bold fs-2">Create Account</h3>
+
+                        <form id="registerForm" method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                            <div class="mb-4">
+                                <input asp-for="Input.FullName" class="form-control input-glass" placeholder="Full Name" autocomplete="name" required />
+                                <span asp-validation-for="Input.FullName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <input asp-for="Input.Email" class="form-control input-glass" placeholder="Email Address" autocomplete="username" required />
+                                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <input asp-for="Input.PhoneNumber" class="form-control input-glass" placeholder="Phone Number" autocomplete="tel" required />
+                                <span asp-validation-for="Input.PhoneNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <input asp-for="Input.Password" type="password" class="form-control input-glass" placeholder="Password" autocomplete="new-password" required />
+                                <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <input asp-for="Input.ConfirmPassword" type="password" class="form-control input-glass" placeholder="Confirm Password" autocomplete="new-password" required />
+                                <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-vis w-100 text-white shadow-lg">
+                                Create Account
+                            </button>
+
+                            <div class="text-center mt-4">
+                                <span class="text-white small">Already have an account? </span>
+                                <a asp-page="./Login" class="text-white fw-bold text-decoration-underline">Sign in</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>
+</html>

@@ -1,0 +1,187 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --vis: #00C875;
+            --vis-dark: #00A86B;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* DÙNG HÌNH NỀN CỦA BẠN Ở ĐÂY - CHỈ CẦN ĐỔI TÊN FILE */
+        .login-bg {
+            background: url('/uploads/images/login.jpg') center/cover no-repeat fixed; /* THAY ĐƯỜNG DẪN NÀY */
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+            /* Lớp tối nhẹ để chữ và form nổi bật hơn */
+            .login-bg::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.45);
+                z-index: 1;
+            }
+
+        .login-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.11);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-radius: 28px;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            padding: 50px 45px;
+            max-width: 460px;
+        }
+
+        .welcome-title {
+            font-size: 6.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, #a8ffe0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-glass {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            border-radius: 50px;
+            height: 58px;
+            color: white;
+            padding: 0 1.8rem;
+            backdrop-filter: blur(10px);
+        }
+
+            .input-glass::placeholder {
+                color: rgba(255,255,255,0.75);
+            }
+
+            .input-glass:focus {
+                background: rgba(255, 255, 255, 0.25);
+                box-shadow: 0 0 0 4px rgba(0, 200, 117, 0.4);
+                color: white;
+            }
+
+        .btn-vis {
+            background: linear-gradient(135deg, var(--vis), var(--vis-dark));
+            border: none;
+            border-radius: 50px;
+            height: 58px;
+            font-weight: bold;
+            font-size: 1.15rem;
+            transition: all 0.35s ease; /* mượt hơn */
+            box-shadow: 0 8px 25px rgba(0, 200, 117, 0.3);
+        }
+
+            .btn-vis:hover {
+                background: linear-gradient(135deg, #00e08a, #00c27a); 
+                box-shadow: 0 15px 40px rgba(0, 200, 117, 0.6);
+                transform: none !important; 
+            }
+
+        .learn-more {
+            background: linear-gradient(135deg, var(--vis), var(--vis-dark));
+            border: none;
+            border-radius: 50px;
+            padding: 14px 36px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-bg">
+        <div class="container login-content px-4">
+            <div class="row align-items-center justify-content-center min-vh-100">
+
+                <!-- Bên trái: Welcome! -->
+                <div class="col-lg-6 text-white text-center text-lg-start">
+                    <h1 class="welcome-title">Welcome back to ViS!</h1>
+                    <a href="#" class="btn learn-more text-white shadow-lg">Learn More</a>
+                </div>
+
+                <!-- Bên phải: Form kính mờ -->
+                <div class="col-lg-5">
+                    <div class="glass-card mx-auto">
+                        <h3 class="text-white text-center mb-5 fw-bold fs-2">Sign in</h3>
+
+                        <form id="account" method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                            <div class="mb-4">
+                                <input asp-for="Input.Email" class="form-control input-glass" placeholder="User Name" autocomplete="username" />
+                                <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <input asp-for="Input.Password" type="password" class="form-control input-glass" placeholder="Password" autocomplete="current-password" />
+                                <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-5">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" asp-for="Input.RememberMe" id="remember" />
+                                    <label class="form-check-label text-white" for="remember">Remember me</label>
+                                </div>
+                                <a asp-page="./ForgotPassword" class="text-white small text-decoration-none hover-text-success">Forgot password?</a>
+                            </div>
+
+                            <button type="submit" class="btn btn-vis w-100 text-white shadow-lg">
+                                Sign in
+                            </button>
+
+                            <div class="text-center mt-4">
+                                <span class="text-white small">Don't have an account? </span>
+                                <a asp-page="./Register" class="text-white fw-bold text-decoration-underline">Register</a>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <div class="d-flex justify-content-center gap-4 fs-3 mt-3">
+                                    <a href="#" class="text-white opacity-70 hover-opacity-100"><i class="bi bi-facebook"></i></a>
+                                    <a href="#" class="text-white opacity-70 hover-opacity-100"><i class="bi bi-instagram"></i></a>
+                                    <a href="#" class="text-white opacity-70 hover-opacity-100"><i class="bi bi-pinterest"></i></a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>
+</html>

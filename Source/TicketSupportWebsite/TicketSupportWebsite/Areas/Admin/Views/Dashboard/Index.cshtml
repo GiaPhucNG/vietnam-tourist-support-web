@@ -1,0 +1,148 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="row g-4 mb-5">
+    <div class="col-lg-3 col-md-6">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body">
+                <h5>Total Tickets</h5>
+                <h2 class="mb-0">@ViewBag.TotalTickets</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="card bg-warning text-white shadow">
+            <div class="card-body">
+                <h5>Open</h5>
+                <h2 class="mb-0">@ViewBag.OpenTickets</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="card bg-info text-white shadow">
+            <div class="card-body">
+                <h5>In Progress</h5>
+                <h2 class="mb-0">@ViewBag.InProgress</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body">
+                <h5>Resolved</h5>
+                <h2 class="mb-0">@ViewBag.Resolved</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Bên trái: Cột (7 ngày) + Đường (12 tháng) xếp dọc, ngang hàng -->
+    <div class="col-lg-6">
+        <div class="row g-4">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Tickets in Last 7 Days</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chartDays"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">Tickets in Last 12 Months</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chartMonths"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bên phải: Biểu đồ tròn lớn -->
+    <div class="col-lg-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Tickets by Status</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="chartStatus" style="max-height: 500px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr class="my-5">
+
+<div class="text-center">
+    <a href="/admin/tickets" class="btn btn-success btn-lg">
+        Manage Tickets
+    </a>
+    <a asp-area="Admin" asp-controller="Dashboard" asp-action="ExportExcel" class="btn btn-success btn-lg">
+        <i class="bi bi-file-earmark-excel"></i> Export Excel
+    </a>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Biểu đồ ngày
+        new Chart(document.getElementById('chartDays'), {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.DaysLabels)),
+                datasets: [{
+                    label: 'Tickets',
+                    data: @Html.Raw(Json.Serialize(ViewBag.DaysData)),
+                    backgroundColor: '#00C875',
+                    borderColor: '#009d60',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: { y: { beginAtZero: true } },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // Biểu đồ tháng
+        new Chart(document.getElementById('chartMonths'), {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.MonthsLabels)),
+                datasets: [{
+                    label: 'Tickets',
+                    data: @Html.Raw(Json.Serialize(ViewBag.MonthsData)),
+                    borderColor: '#00C875',
+                    backgroundColor: 'rgba(0, 200, 117, 0.2)',
+                    tension: 0.4
+                }]
+            },
+            options: {
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        // Biểu đồ trạng thái
+        new Chart(document.getElementById('chartStatus'), {
+            type: 'pie',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.StatusLabels)),
+                datasets: [{
+                    data: @Html.Raw(Json.Serialize(ViewBag.StatusData)),
+                    backgroundColor: ['#ffc107', '#0dcaf0', '#198754', '#dc3545', '#6f42c1']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    </script>
+}

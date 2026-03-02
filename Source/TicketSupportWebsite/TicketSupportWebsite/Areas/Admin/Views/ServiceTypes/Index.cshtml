@@ -1,0 +1,167 @@
+﻿@model IEnumerable<TicketSupportWebsite.Models.Entities.ServiceType>
+@{
+    ViewData["Title"] = "Manage Service Types";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="mb-3">
+    <button type="button" class="btn btn-success" onclick="openModal('/admin/servicetypes/createmodal')">
+        Add service type
+    </button>
+</div>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ON</th>
+            <th>Service Name</th>
+            <th>Description</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ServiceTypeID</td>
+                <td><strong>@item.ServiceTypeName</strong></td>
+                <td>@(string.IsNullOrEmpty(item.Description) ? "—" : item.Description)</td>
+                <td>@item.CreatedAt.ToString("dd-MM-yyyy HH:mm")</td>
+                <td>
+                    <button type="button" class="btn btn-warning btn-sm me-1"
+                            onclick="openModal('/admin/servicetypes/editmodal/@item.ServiceTypeID')">
+                        Edit
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem(@item.ServiceTypeID, '@item.ServiceTypeName')">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script>
+        let currentModalUrl = '';
+
+        function openModal(url) {
+            currentModalUrl = url;
+
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to load form');
+                    }
+                    return response.text();
+                })
+                .then(html => {
+                    // Remove old modal if exists
+                    const oldModal = document.getElementById('serviceTypeModal');
+                    if (oldModal) {
+                        oldModal.remove();
+                    }
+
+                    // Insert new modal
+                    document.body.insertAdjacentHTML('beforeend', html);
+
+                    // Show the modal
+                    const modalElement = document.getElementById('serviceTypeModal');
+                    const modal = new bootstrap.Modal(modalElement);
+                    modal.show();
+                })
+                .catch(err => {
+                    alert('Unable to load form: ' + err.message);
+                });
+        }
+
+        function submitServiceTypeForm() {
+            const form = document.getElementById('serviceTypeForm');
+            if (!form) return;
+
+            const formData = new FormData(form);
+            const token = form.querySelector('input[name="__RequestVerificationToken"]')?.value;
+
+            if (!token) {
+                alert('Security token not found!');
+                return;
+            }
+
+            // Convert FormData to URL-encoded string
+            const data = new URLSearchParams();
+            for (const [key, value] of formData.entries()) {
+                data.append(key, value);
+            }
+
+            fetch(currentModalUrl, {
+                method: 'POST',
+                body: data,
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': token
+                }
+            })
+            .then(response => {
+                const contentType = response.headers.get('Content-Type');
+
+                // If server returns HTML → likely validation errors
+                if (response.status === 400 || (contentType && contentType.includes('text/html'))) {
+                    return response.text().then(html => {
+                        // Replace current modal with new one containing errors
+                        document.getElementById('serviceTypeModal').outerHTML = html;
+                        new bootstrap.Modal(document.getElementById('serviceTypeModal')).show();
+                    });
+                }
+
+                // Success → expect JSON
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+                return response.json();
+            })
+            .then(result => {
+                if (result) {
+                    alert(result.message || 'Operation completed successfully!');
+                    location.reload();
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                alert('Save failed: ' + err.message);
+            });
+        }
+
+        function deleteItem(id, name) {
+            if (!confirm(`Are you sure you want to delete "${name}"?`)) {
+                return;
+            }
+
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+
+            if (!token) {
+                alert('Security token not found!');
+                return;
+            }
+
+            fetch(`/admin/servicetypes/delete/${id}`, {
+                method: 'POST',
+                headers: {
+                    'RequestVerificationToken': token
+                }
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    alert('Deleted successfully!');
+                    location.reload();
+                } else {
+                    alert('Delete failed!');
+                }
+            })
+            .catch(() => {
+                alert('An error occurred while deleting.');
+            });
+        }
+    </script>
+}

@@ -1,0 +1,143 @@
+﻿@using TicketSupportWebsite.Models.Entities
+@model IEnumerable<Ticket>
+
+@{
+    ViewData["Title"] = "Manage Tickets";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- Export Excel Button -->
+<button onclick="exportExcel()" class="btn btn-success mb-3">
+    Export to Excel
+</button>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Code</th>
+            <th>Customer</th>
+            <th>Email</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Service</th>
+            <th>Agent</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td><strong>@t.TicketCode</strong></td>
+                <td>@t.CustomerName</td>
+                <td>@t.CustomerEmail</td>
+                <td>@(t.Category?.CategoryName ?? "—")</td>
+                <td>
+                    <span class="badge @(t.Priority?.PriorityName == "High" ? "bg-danger" :
+                                                                   t.Priority?.PriorityName == "Medium" ? "bg-warning" : "bg-secondary")">
+                    @(t.Priority?.PriorityName ?? "—")
+                </span>
+            </td>
+            <td><span class="badge bg-primary">@(t.Status?.StatusName ?? "—")</span></td>
+            <td>@(t.Service?.ServiceName ?? "—")</td>
+            <td>@(t.Agent?.FullName ?? "Unassigned")</td>
+            <td>@t.CreatedAt</td>
+            <td>
+                <button type="button" class="btn btn-info btn-sm" data-id="@t.TicketID" onclick="openTicketModal(this)">
+                    View
+                </button>
+            </td>
+        </tr>
+                }
+    </tbody>
+</table>
+
+<!-- Modal -->
+<div class="modal fade" id="ticketModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Ticket Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-success"></div>
+                    <p>Loading...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // KHỞI TẠO MODAL
+        const ticketModal = new bootstrap.Modal(document.getElementById('ticketModal'));
+
+        // MỞ CHI TIẾT TICKET
+        function openTicketModal(btn) {
+            const id = btn.dataset.id;
+            const body = document.getElementById('modalBody');
+            body.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-success"></div><p>Loading details...</p></div>';
+
+            fetch(`/Admin/Tickets/details-partial/${id}`)
+                .then(r => {
+                    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                    return r.text();
+                })
+                .then(html => {
+                    body.innerHTML = html;
+                    ticketModal.show();
+                })
+                .catch(err => {
+                    body.innerHTML = `<div class="alert alert-danger">Load failed: ${err.message}</div>`;
+                    ticketModal.show();
+                });
+        }
+
+        // MỞ FORM EDIT
+        function openEditModal(id) {
+            const body = document.getElementById('modalBody');
+            body.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-success"></div><p>Loading form...</p></div>';
+            fetch(`/Admin/Tickets/edit-partial/${id}`)
+                .then(r => r.text())
+                .then(html => {
+                    body.innerHTML = html;
+                    ticketModal.show();
+                });
+        }
+
+        // XÓA TICKET
+        function deleteTicket(id) {
+            if (!confirm("Are you sure to delete this ticket?")) return;
+
+            fetch(`/Admin/Tickets/DeleteConfirmed/${id}`, {
+                method: 'POST',
+                headers: {
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                }
+            })
+            .then(r => r.json())
+            .then(res => {
+                alert(res.message);
+                if (res.success) location.reload();
+            })
+            .catch(() => alert("Fail deleted!"));
+        }
+
+        // EXPORT EXCEL 
+        function exportExcel() {
+            console.log("Downloading excel file...");
+            const a = document.createElement('a');
+            a.href = '/Admin/Tickets/ExportExcel?t=' + Date.now();
+            a.download = '';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            console.log("Has been download!");
+        }
+    </script>
+}

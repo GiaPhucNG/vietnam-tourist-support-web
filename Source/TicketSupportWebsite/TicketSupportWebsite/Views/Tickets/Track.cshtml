@@ -1,0 +1,237 @@
+﻿@using TicketSupportWebsite.Models.Entities
+@{
+    ViewData["Title"] = "Track Your Ticket";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .track-page-wrapper {
+        min-height: 100vh;
+        background: linear-gradient(to bottom, rgba(135, 206, 250, 0.3) 0%, rgba(0, 200, 117, 0.15) 100%), url('@Url.Content("~/uploads/images/pq.jpg")') center/cover no-repeat fixed;
+        display: flex;
+        flex-direction: column;
+        padding-top: 80px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .track-page-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.75) 12%, rgba(255,255,255,0.25) 25%, transparent 60%, rgba(0,0,0,0.35) 90%, rgba(0,0,0,0.55) 100%);
+            z-index: 0;
+        }
+
+    .navbar {
+        z-index: 1030 !important;
+    }
+
+    .content-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .thank-card {
+        max-width: 650px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.97);
+        border-radius: 20px;
+        padding: 40px 35px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+        backdrop-filter: blur(12px);
+        text-align: center;
+    }
+
+    .success-title {
+        font-weight: 800;
+        font-size: 2rem;
+        color: #00C875;
+        margin-bottom: 10px;
+    }
+
+    .ticket-code-box {
+        background: black;
+        padding: 25px 20px;
+        border-radius: 12px;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+        margin: 25px 0;
+    }
+
+        .ticket-code-box h1 {
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #00C875;
+            margin: 0;
+            font-size: 3.2rem;
+        }
+
+    .btn-track, .btn-back {
+        padding: 14px 35px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all .3s ease;
+        text-decoration: none !important;
+        display: inline-block;
+        margin: 0 8px;
+    }
+
+    .btn-track {
+        border: 2px solid #00C875;
+        background: white;
+        color: #00C875 !important;
+    }
+
+        .btn-track:hover {
+            background: #00C875;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(0,200,117,0.5);
+        }
+
+    .btn-back {
+        border: 2px solid #00C875;
+        background: white;
+        color: #00C875 !important;
+    }
+
+
+        .btn-back:hover {
+            background: #00C875;
+            color: white !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(0,200,117,0.5);
+        }
+
+    .comment-item {
+        text-align: left;
+        background: white;
+        padding: 16px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        margin-bottom: 16px;
+    }
+
+        .comment-item small {
+            color: #00C875;
+            font-weight: 700;
+        }
+</style>
+
+<div class="track-page-wrapper">
+    <div class="content-wrapper">
+        <div class="thank-card">
+
+            @if (ViewBag.Ticket == null)
+            {
+                <!-- FORM NHẬP MÃ -->
+                <h2 class="success-title">TRACK YOUR TICKET</h2>
+                <form asp-action="Track" method="get" class="mt-4">
+                    <div class="mb-4">
+                        <input type="text" name="code" class="form-control form-control-lg text-center fw-bold fs-3"
+                               placeholder="VIS-2025-XXXX" value="@Context.Request.Query["code"]"
+                               style="letter-spacing: 4px; border-radius: 12px;" required />
+                        <small class="text-muted d-block mt-2">Enter the code from your email</small>
+                    </div>
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger mt-3 fw-bold">@ViewBag.Error</div>
+                    }
+                    <button type="submit" class="btn-track mt-3">CHECK STATUS</button>
+                </form>
+            }
+            else
+            {
+                var ticket = ViewBag.Ticket as Ticket;
+
+                <!-- HIỂN THỊ THÔNG TIN TICKET -->
+                <h2 class="success-title">TICKET STATUS</h2>
+
+                <div class="ticket-code-box">
+                    <h1>@ticket.TicketCode</h1>
+                </div>
+
+                <p class="lead fw-bold fs-3 mb-2">@ticket.Subject</p>
+                <p class="fs-4 mb-3">
+                    Status:
+                    <span class="badge bg-success fs-4 px-4 py-2">
+                        @(ticket.Status?.StatusName ?? "Pending")
+                    </span>
+                </p>
+                <p class="text-muted">Created on: @ticket.CreatedAt.AddHours(7)</p>
+
+                <hr class="my-5">
+
+                <h3 class="text-success fw-bold mb-4">CONVERSATION HISTORY</h3>
+
+                <div class="mx-auto" style="max-width: 560px;">
+                    @if (ticket.Comments?.Any() == true)
+                    {
+                        foreach (var c in ticket.Comments.OrderBy(c => c.CommentedAt))
+                        {
+                            <!-- Determine who commented -->
+                            bool isAgent = !string.IsNullOrEmpty(ticket.AgentId) && ticket.AgentId == c.CommentedBy;
+
+                            string displayName = isAgent
+                            ? (c.Commenter?.FullName ?? "Agent")
+                            : "Customer";
+
+                            string avatarUrl = c.Commenter?.Avatar ?? "/images/default-avatar.png";
+                            string timeAgo = c.CommentedAt.AddHours(7).ToString("dd-MM-yyyy HH:mm");
+                            string badgeClass = isAgent ? "bg-primary" : "bg-success";
+                            string badgeText = isAgent ? "Agent" : "Customer";
+                            string borderColor = isAgent ? "border-primary" : "border-success";
+                            <div class="d-flex gap-3 mb-4 align-items-start">
+                                <!-- Avatar -->
+                                <img src="@avatarUrl"
+                                     alt="@displayName"
+                                     class="rounded-circle flex-shrink-0"
+                                     width="44" height="44"
+                                     style="object-fit: cover; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+                                <!-- Comment content -->
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <strong>@displayName</strong>
+                                        <span class="badge @badgeClass text-white fs-6">@badgeText</span>
+                                    </div>
+                                    <small class="text-muted">
+                                        <i class="far fa-clock"></i> @timeAgo
+                                    </small>
+                                    <div class="bg-light rounded-3 p-3 mt-2 border-start border-primary border-4">
+                                        <p class="mb-0" style="white-space: pre-wrap;">@c.CommentText</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr class="my-4">
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 text-muted">
+                            <i class="fas fa-comments fa-3x mb-3 opacity-50"></i>
+                            <p class="fst-italic">No responses yet. Our support team is processing your ticket!</p>
+                        </div>
+                    }
+                </div>
+
+                <div class="mt-5">
+                    <a asp-action="Track" class="btn-track">TRACK ANOTHER TICKET</a>
+                    <a asp-controller="Home" asp-action="Index" class="btn-back">BACK TO HOME</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

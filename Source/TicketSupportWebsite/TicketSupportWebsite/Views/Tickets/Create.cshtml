@@ -1,0 +1,414 @@
+﻿@model TicketSupportWebsite.Models.Entities.Ticket
+@{
+    ViewData["Title"] = "Create Support Request";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .create-page-wrapper {
+        min-height: 100vh;
+        background: linear-gradient(to bottom, rgba(135, 206, 250, 0.3) 0%, rgba(0, 200, 117, 0.15) 100%), url('@Url.Content("~/uploads/images/scen.jpg")') center/cover no-repeat fixed;
+        display: flex;
+        flex-direction: column;
+        padding-top: 80px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .create-page-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient( to bottom, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 10%, transparent 20%, transparent 80%, rgba(0, 0, 0, 0.3) 90%, rgba(0, 0, 0, 0.6) 100% );
+            z-index: 0;
+            pointer-events: none;
+        }
+
+    .navbar {
+        z-index: 1030 !important;
+        position: relative;
+    }
+
+    .content-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding: 30px 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .page-header {
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.95));
+        padding: 30px;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -5px 30px rgba(0, 200, 117, 0.2);
+        text-align: center;
+        margin-bottom: 0;
+        position: relative;
+        backdrop-filter: blur(10px);
+    }
+
+        .page-header h1 {
+            color: #1a1a1a;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 2rem;
+        }
+
+        .page-header .subtitle {
+            color: #00C875;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+    .create-card {
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.92));
+        border: none;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+    }
+
+    .card-body {
+        padding: 30px;
+    }
+
+    .form-label {
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+    }
+
+    .form-control, .form-select {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 10px 14px;
+        transition: all 0.3s ease;
+        color: #2c3e50;
+    }
+
+        .form-control:focus, .form-select:focus {
+            background: #ffffff;
+            border-color: #00C875;
+            box-shadow: 0 0 0 0.2rem rgba(0, 200, 117, 0.15);
+            color: #2c3e50;
+        }
+
+    .form-control-lg {
+        padding: 12px 16px;
+        font-size: 1rem;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #00C875 0%, #00a860 100%);
+        border: none;
+        color: white;
+        padding: 14px 40px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px rgba(0, 200, 117, 0.4);
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 200, 117, 0.5);
+            background: linear-gradient(135deg, #00a860 0%, #008f50 100%);
+        }
+
+    .success-banner {
+        background: linear-gradient(135deg, #00C875 0%, #00a860 100%);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 200, 117, 0.4);
+        margin-bottom: 30px;
+    }
+
+        .success-banner h1 {
+            color: white;
+            font-weight: 700;
+        }
+
+        .success-banner .ticket-code {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 3px;
+            margin: 20px 0;
+        }
+
+    .btn-track {
+        background: white;
+        color: #00C875;
+        border: none;
+        padding: 14px 35px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-track:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+            background: #f8f9fa;
+            color: #00a860;
+        }
+
+    .btn-outline-custom {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+        padding: 14px 35px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-custom:hover {
+            background: white;
+            color: #00C875;
+        }
+
+    .back-to-home {
+        text-align: center;
+        margin-top: 30px;
+        padding-bottom: 30px;
+    }
+
+        .back-to-home a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+            .back-to-home a:hover {
+                background: rgba(0, 200, 117, 0.9);
+                color: white;
+                transform: translateY(-2px);
+            }
+
+    .text-warning {
+        color: #ff6b6b !important;
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    ::placeholder {
+        color: #adb5bd !important;
+    }
+
+    .btn-home-icon {
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        border: none;
+        color: rgba(255, 255, 255, 0.9);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        font-size: 1.5rem;
+        text-decoration: none;
+    }
+
+        .btn-home-icon:hover {
+            background: rgba(0, 200, 117, 0.9);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .submit-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+    }
+</style>
+
+<div class="create-page-wrapper">
+    <div class="content-wrapper">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-xl-7">
+                    <div class="page-header">
+                        <h1>VIETNAM INTERNATIONAL SUPPORT</h1>
+                        <p class="subtitle mb-0">24/7 Support – Response within 1 hour</p>
+                    </div>
+                    <div class="card create-card">
+                        <div class="card-body">
+                            <form asp-controller="Tickets" asp-action="Create" method="post" enctype="multipart/form-data">
+                                @Html.AntiForgeryToken()
+                                <div asp-validation-summary="ModelOnly" class="text-warning mb-4"></div>
+
+                                <!-- TỰ ĐỘNG ĐIỀN NẾU ĐĂNG NHẬP -->
+                                @if (User.Identity?.IsAuthenticated == true)
+                                {
+                                    <div class="alert alert-success mb-4">
+                                        <strong>Welcome back!</strong><br />
+                                        Your info has been auto-filled.
+                                    </div>
+
+                                    <input type="hidden" asp-for="CustomerName" value="@ViewBag.FullName" />
+                                    <input type="hidden" asp-for="CustomerEmail" value="@ViewBag.Email" />
+                                    <input type="hidden" asp-for="CustomerPhone" value="@ViewBag.Phone" />
+                                }
+                                else
+                                {
+                                    <!-- FORM NHẬP TAY CHO VÃNG LAI -->
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <label asp-for="CustomerName" class="form-label">Full Name</label>
+                                            <input asp-for="CustomerName" class="form-control" required />
+                                            <span asp-validation-for="CustomerName" class="text-warning"></span>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label asp-for="CustomerEmail" class="form-label">Email</label>
+                                            <input asp-for="CustomerEmail" class="form-control" type="email" required />
+                                            <span asp-validation-for="CustomerEmail" class="text-warning"></span>
+                                        </div>
+                                        <div class="col-12">
+                                            <label asp-for="CustomerPhone" class="form-label">Phone</label>
+                                            <input asp-for="CustomerPhone" class="form-control" />
+                                        </div>
+                                    </div>
+                                }
+
+                                <!-- CÁC FIELD CHUNG -->
+                                <div class="row g-4 mt-3">
+                                    <div class="row mb-4">
+                                        <div class="col-12">
+                                            <label asp-for="TicketCode" class="form-label">Your ticket code *</label>
+                                            <div class="input-group input-group-lg">
+                                                <input type="text" id="GeneratedTicketCode" class="form-control text-center fw-bold fs-3 text-success"
+                                                       value="Get code" readonly />
+                                                <button type="button" class="btn btn-success btn-lg px-5" onclick="generateTicketCode()">
+                                                    Create code now
+                                                </button>
+                                            </div>
+                                            <small class="text-muted">This ticket code is used for monitoring</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Input ẩn để gửi lên server -->
+                                    <input type="hidden" name="TicketCode" id="HiddenTicketCode" value="" />
+                                    <div class="col-12">
+                                        <label asp-for="Subject" class="form-label">Subject</label>
+                                        <input asp-for="Subject" class="form-control" required />
+                                        <span asp-validation-for="Subject" class="text-warning"></span>
+                                    </div>
+                                    <div class="col-12">
+                                        <label asp-for="Description" class="form-label">Description</label>
+                                        <textarea asp-for="Description" class="form-control" rows="5" required></textarea>
+                                        <span asp-validation-for="Description" class="text-warning"></span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label asp-for="CategoryID" class="form-label">Category</label>
+                                        <select asp-for="CategoryID" class="form-select" asp-items="@(ViewData["CategoryID"] as SelectList)" required>
+                                            <option value="" disabled selected>-- Select Category --</option>
+                                        </select>
+                                        <span asp-validation-for="CategoryID" class="text-warning"></span>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label asp-for="PriorityID" class="form-label">Priority</label>
+                                        <select asp-for="PriorityID" class="form-select" asp-items="@(ViewData["PriorityID"] as SelectList)" required>
+                                            <option value="" disabled selected>-- Select Priority --</option>
+                                        </select>
+                                        <span asp-validation-for="PriorityID" class="text-warning"></span>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label asp-for="ServiceID" class="form-label">Service</label>
+                                        <select asp-for="ServiceID" class="form-select" asp-items="@(ViewData["ServiceID"] as SelectList)" required>
+                                            <option value="">-- Select Service --</option>
+                                        </select>
+                                        <span asp-validation-for="ServiceID" class="text-warning"></span>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <label class="form-label">Attach Files (Images, PDF, Documents...)</label>
+                                        <input type="file" name="AttachmentFiles" multiple class="form-control"
+                                               accept=".jpg,.jpeg,.png,.gif,.pdf,.doc,.docx,.zip,.rar" />
+                                        <small class="text-muted">You can select multiple files (max 10MB each)</small>
+                                    </div>
+
+                                    <div class="col-12 text-center mt-4">
+                                        <button type="submit" class="btn btn-submit">
+                                            SUBMIT REQUEST
+                                        </button>
+                                        <a asp-controller="Home" asp-action="Index" class="btn-home-icon" title="Back to Home">
+                                            🏠
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* <div asp-validation-summary="All" class="text-danger"></div>
+ *@
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        async function generateTicketCode() {
+            try {
+                const response = await fetch('/Tickets/GenerateCode');
+                if (!response.ok) throw new Error('Network error');
+
+                const data = await response.json();
+                const code = data.ticketCode;
+
+                // Hiện mã ra ô
+                document.getElementById('GeneratedTicketCode').value = code;
+                document.getElementById('HiddenTicketCode').value = code;
+
+                // Tắt nút
+                const btn = document.querySelector('button[onclick="generateTicketCode()"]');
+                btn.disabled = true;
+                btn.textContent = 'CREATED';
+                btn.classList.remove('btn-success');
+                btn.classList.add('btn-secondary');
+            }
+            catch (err) {
+                alert('Error connection. Please reload page again!');
+                console.error(err);
+            }
+        }
+    </script>
+}
+

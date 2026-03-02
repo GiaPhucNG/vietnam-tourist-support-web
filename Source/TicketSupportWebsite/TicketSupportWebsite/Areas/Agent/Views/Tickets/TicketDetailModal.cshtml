@@ -1,0 +1,102 @@
+﻿@model TicketSupportWebsite.Models.Entities.Ticket
+@using TicketSupportWebsite.Models.Entities
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Identity
+
+<div class="modal fade" id="ticketModal-@Model.TicketID" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Ticket #@Model.TicketCode - @Model.Subject</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Customer:</strong> @Model.CustomerName<br>
+                        <a href="mailto:@Model.CustomerEmail">@Model.CustomerEmail</a>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <strong>Priority:</strong>
+                        <span class="badge bg-danger">@Model.Priority?.PriorityName</span>
+                    </div>
+                </div>
+
+                <hr>
+
+                <h6>Description</h6>
+                <div class="bg-light p-3 rounded border-start border-primary border-4 mb-4">
+                    <p style="white-space: pre-wrap;">@Model.Description</p>
+                </div>
+
+                <h6>Conversation History</h6>
+                <div id="comments-container-@Model.TicketID" class="mb-4">
+                    @if (Model.Comments?.Any() == true)
+                    {
+                        foreach (var c in Model.Comments.OrderBy(c => c.CommentedAt))
+                        {
+                            var isAgent = c.CommentedBy == Model.AgentId;
+                            var name = isAgent ? c.Commenter?.FullName : "Customer";
+                            var badge = isAgent ? "bg-primary" : "bg-success";
+
+                            <div class="d-flex gap-3 mb-3 align-items-start">
+                                <img src="@(c.Commenter?.Avatar ?? "/images/default-avatar.png")" class="rounded-circle" width="40" height="40">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <strong>@name</strong>
+                                        <span class="badge @badge text-white">@(isAgent ? "Agent" : "Customer")</span>
+                                    </div>
+                                    <small class="text-muted">@c.CommentedAt.AddHours(7):dd/MM/yyyy HH:mm</small>
+                                    <div class="bg-light rounded-3 p-3 mt-2 border-start @(isAgent ? "border-primary" : "border-success") border-4">
+                                        <p class="mb-0" style="white-space: pre-wrap;">@c.CommentText</p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted fst-italic">No replies yet.</p>
+                    }
+                </div>
+
+                @if (User.IsInRole("Agent") && Model.AgentId == User.FindFirstValue(ClaimTypes.NameIdentifier))
+                {
+                    <hr>
+                    <form id="updateForm-@Model.TicketID" action="/Agent/Tickets/UpdateStatus" method="post">
+
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="ticketId" value="@Model.TicketID" />
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Status</label>
+                                <select name="statusId" class="form-select" required>
+                                    @if (ViewBag.AllStatuses != null)
+                                    {
+                                        foreach (var s in ViewBag.AllStatuses)
+                                        {
+                                            <option value="@s.StatusID" @(s.StatusID == Model.StatusID ? "selected" : "")>@s.StatusName</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Comment</label>
+                            <textarea name="comment" class="form-control" rows="3" placeholder="Type your reply..."></textarea>
+                        </div>
+
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary">
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
