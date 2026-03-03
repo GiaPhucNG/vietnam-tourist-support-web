@@ -24,6 +24,3 @@ Relational database designed in SQL Server with normalized schema.
 2. Update connection string in appsettings.json
 3. Run database script
 4. Start the application
-
-## 📷 Screenshots
-(Add UI images here)
